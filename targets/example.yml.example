@@ -1,0 +1,13 @@
+# Copy to targets/<name>.yml (e.g. targets/dev.yml) and fill in. One file per workspace.
+targets:
+  dev:
+    default: true
+    mode: production   # stable app name; use `development` to prefix names per user
+    workspace:
+      host: https://<your-workspace>.cloud.databricks.com
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      app_name: financial-analyzer
+      sql_warehouse_id: <warehouse-id>
+      postgres_branch: projects/<lakebase-project>/branches/production
+      postgres_database: projects/<lakebase-project>/branches/production/databases/databricks-postgres

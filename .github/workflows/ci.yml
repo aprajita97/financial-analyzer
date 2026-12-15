@@ -1,0 +1,41 @@
+# Checks on every push and pull request. No Databricks credentials needed: the metric-view types
+# (shared/appkit-types) are committed; regenerate them with `npm run typegen` when the view changes.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install (exact versions from package-lock.json)
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: AppKit lint (the same rules `databricks apps deploy` enforces)
+        run: npm run lint:ast-grep
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Unit and API tests
+        run: npm test
+      - name: Build
+        # build:server/build:client skip the typegen step of `npm run build` (needs a workspace)
+        run: npm run build:server && npm run build:client
+      - name: Dependency audit (fails on high or critical)
+        run: npm run audit:prod

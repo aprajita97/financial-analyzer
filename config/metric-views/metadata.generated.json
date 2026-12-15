@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "metricViews": {
+    "actuals": {
+      "measures": {
+        "Amount EUR": {
+          "type": "double"
+        },
+        "Revenue EUR": {
+          "type": "double"
+        },
+        "Costs EUR": {
+          "type": "double"
+        },
+        "Margin %": {
+          "type": "double"
+        },
+        "Amount Local Currency": {
+          "type": "decimal"
+        },
+        "Journal Lines": {
+          "type": "bigint"
+        }
+      },
+      "dimensions": {
+        "Fiscal Year": {
+          "type": "string"
+        },
+        "Quarter": {
+          "type": "string"
+        },
+        "Period": {
+          "type": "string"
+        },
+        "Region": {
+          "type": "string"
+        },
+        "Country": {
+          "type": "string"
+        },
+        "Legal Entity": {
+          "type": "string"
+        },
+        "Statement Line": {
+          "type": "string"
+        },
+        "Account Group": {
+          "type": "string"
+        },
+        "GL Account": {
+          "type": "string"
+        },
+        "Business Line": {
+          "type": "string"
+        },
+        "Cost Centre": {
+          "type": "string"
+        },
+        "Local Currency": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

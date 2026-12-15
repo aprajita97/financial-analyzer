@@ -1,0 +1,9 @@
+{
+  "$schema": "https://databricks.github.io/appkit/schemas/metric-source.schema.json",
+  "metricViews": {
+    "actuals": {
+      "source": "<your_catalog>.financial_analyzer.gl_actuals_metrics",
+      "executor": "user"
+    }
+  }
+}

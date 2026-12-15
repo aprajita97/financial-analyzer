@@ -1,0 +1,48 @@
+# Financial Analyzer — Declarative Automation Bundle (formerly Databricks Asset Bundle).
+#
+# Deploy targets live in targets/*.yml (one file per workspace). Copy targets/example.yml.example
+# to targets/<name>.yml, fill in the three IDs, then:
+#   databricks apps deploy -t <name> --profile <cli-profile>
+bundle:
+  name: financial-analyzer
+
+include:
+  - targets/*.yml
+
+variables:
+  app_name:
+    description: Name of the Databricks App (unique per workspace, lowercase, dashes).
+    default: financial-analyzer
+  sql_warehouse_id:
+    description: SQL warehouse that runs the metric-view queries (serverless recommended).
+  postgres_branch:
+    description: >-
+      Lakebase branch for saved views, e.g. projects/<project>/branches/production
+      (`databricks postgres list-branches projects/<project>`).
+  postgres_database:
+    description: >-
+      Lakebase database on that branch, e.g. projects/<project>/branches/production/databases/databricks-postgres
+      (`databricks postgres list-databases <branch>`).
+
+resources:
+  apps:
+    app:
+      name: ${var.app_name}
+      description: "Read-only drag-and-drop pivot (SAC Analyzer style) over a Unity Catalog metric view of financial actuals"
+      source_code_path: ./
+      lifecycle:
+        started: true
+      # Metric-view queries run on behalf of the signed-in user, so Unity Catalog permissions,
+      # row filters and column masks apply to every pivot.
+      user_api_scopes:
+        - sql
+      resources:
+        - name: sql-warehouse
+          sql_warehouse:
+            id: ${var.sql_warehouse_id}
+            permission: CAN_USE
+        - name: postgres
+          postgres:
+            branch: ${var.postgres_branch}
+            database: ${var.postgres_database}
+            permission: CAN_CONNECT_AND_CREATE
